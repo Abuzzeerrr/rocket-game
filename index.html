@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Starfighter: Alien Armada | HTML5 Space Shooter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hud">
+      <div class="hud-item">
+        <span class="hud-label">SCORE <span id="comboBadge" class="combo-pill">1x</span></span>
+        <span id="scoreVal" class="hud-val">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">HULL</span>
+        <div id="hullBar" class="hull-bar">
+          <div class="hull-pip active"></div>
+          <div class="hull-pip active"></div>
+          <div class="hull-pip active"></div>
+        </div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">BEST (<span id="hudModeLabel">MED</span>)</span>
+        <span id="bestVal" class="hud-val amber">0</span>
+      </div>
+      <div class="hud-actions">
+        <button id="pauseBtn" class="icon-btn" title="Pause (P / Esc)">⏸</button>
+        <button id="soundBtn" class="icon-btn" title="Toggle Audio">🔊</button>
+      </div>
+    </header>
+
+    <div class="viewport">
+      <!-- Boss Health Bar -->
+      <div id="bossHud" class="boss-hud">
+        <div class="boss-header">
+          <span>⚠️ ALIEN DREADNOUGHT MOTHERSHIP</span>
+          <span id="bossHpText">100%</span>
+        </div>
+        <div class="boss-track">
+          <div id="bossFill" class="boss-fill"></div>
+        </div>
+      </div>
+
+      <canvas id="gameCanvas" width="500" height="700"></canvas>
+
+      <!-- Start Screen -->
+      <div id="startOverlay" class="overlay active">
+        <div class="badge">ORBITAL DEFENSE v2.0</div>
+        <h1>STARFIGHTER<br /><span>ALIEN ARMADA</span></h1>
+        <p class="desc">Destroy alien fleets, chain kill combos, defeat Dreadnought Bosses, and unlock new fighter hulls.</p>
+
+        <div class="section-label">SELECT DIFFICULTY</div>
+        <div class="mode-selector" id="modeSelector">
+          <button class="mode-btn" data-mode="easy">
+            <strong>EASY</strong>
+            <span>1.0x Score</span>
+          </button>
+          <button class="mode-btn selected" data-mode="medium">
+            <strong>MEDIUM</strong>
+            <span>1.5x Score</span>
+          </button>
+          <button class="mode-btn" data-mode="hard">
+            <strong>HARD</strong>
+            <span>2.5x Score</span>
+          </button>
+        </div>
+
+        <div class="section-label">HANGAR SKIN (<span id="totalKillsLabel">0</span> TOTAL KILLS)</div>
+        <div class="skin-selector" id="skinSelector">
+          <button class="skin-btn selected" data-skin="interceptor" data-req="0">
+            <span class="swatch blue"></span>
+            <strong>INTERCEPTOR</strong>
+            <small>Unlocked</small>
+          </button>
+          <button class="skin-btn" data-skin="stealth" data-req="25">
+            <span class="swatch dark"></span>
+            <strong>STEALTH</strong>
+            <small>25 Kills</small>
+          </button>
+          <button class="skin-btn" data-skin="solar" data-req="75">
+            <span class="swatch gold"></span>
+            <strong>SOLAR GOLD</strong>
+            <small>75 Kills</small>
+          </button>
+        </div>
+
+        <div class="record-strip">🏆 MODE HIGH SCORE: <span id="menuBestScore">0</span></div>
+
+        <div class="controls-bar">
+          <span>⬅️ ➡️ / A D Move</span>
+          <span>🖱️ / 👆 Drag</span>
+          <span>P / ESC Pause</span>
+        </div>
+
+        <button id="startBtn" class="launch-btn">LAUNCH FIGHTER</button>
+      </div>
+
+      <!-- Pause Screen -->
+      <div id="pauseOverlay" class="overlay">
+        <div class="badge">SYSTEM PAUSED</div>
+        <h2 class="pause-title">MISSION ON HOLD</h2>
+        <p class="desc">Press P, Esc, or click Resume to re-engage the alien fleet.</p>
+        <button id="resumeBtn" class="launch-btn">RESUME MISSION</button>
+      </div>
+
+      <!-- Game Over Screen -->
+      <div id="overOverlay" class="overlay">
+        <div class="badge" id="overModeBadge">MEDIUM MODE</div>
+        <h2>SHIP DESTROYED</h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span>FINAL SCORE</span>
+            <strong id="finalScore">0</strong>
+          </div>
+          <div class="summary-card">
+            <span>ALIENS KILLED</span>
+            <strong id="finalKills">0</strong>
+          </div>
+          <div class="summary-card">
+            <span>HIGH SCORE</span>
+            <strong id="finalBest">0</strong>
+          </div>
+        </div>
+        <button id="restartBtn" class="launch-btn">REDEPLOY</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
